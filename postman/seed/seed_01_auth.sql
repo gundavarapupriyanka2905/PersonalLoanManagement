@@ -1,0 +1,8 @@
+-- Run against auth_db. Demo customers, password: Password@123
+USE auth_db;
+INSERT INTO users (id,email,password_hash,status) VALUES
+  ('11111111-1111-1111-1111-111111110001','customer1@plms.local','$2b$10$JA2RO2CwcYLXTiqgcNxfXeMYuqwmGN52C8pR55QyF7J6ibry1pUQy','ACTIVE'),
+  ('11111111-1111-1111-1111-111111110002','customer2@plms.local','$2b$10$JA2RO2CwcYLXTiqgcNxfXeMYuqwmGN52C8pR55QyF7J6ibry1pUQy','ACTIVE'),
+  ('11111111-1111-1111-1111-111111110003','customer3@plms.local','$2b$10$JA2RO2CwcYLXTiqgcNxfXeMYuqwmGN52C8pR55QyF7J6ibry1pUQy','ACTIVE');
+INSERT INTO user_roles (user_id,role_code) VALUES
+  ('11111111-1111-1111-1111-111111110001','CUSTOMER'),('11111111-1111-1111-1111-111111110002','CUSTOMER'),('11111111-1111-1111-1111-111111110003','CUSTOMER');
