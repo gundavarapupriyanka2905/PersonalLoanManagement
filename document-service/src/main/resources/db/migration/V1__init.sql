@@ -1,0 +1,20 @@
+CREATE TABLE document_metadata (
+    id CHAR(36) PRIMARY KEY,
+    application_id CHAR(36) NOT NULL,
+    category VARCHAR(40) NOT NULL,
+    object_key VARCHAR(200) NOT NULL,
+    file_name_safe VARCHAR(200) NOT NULL,
+    mime_type VARCHAR(100) NOT NULL,
+    size_bytes BIGINT NOT NULL,
+    checksum VARCHAR(100) NOT NULL,
+    version INT NOT NULL DEFAULT 1,
+    status VARCHAR(30) NOT NULL DEFAULT 'PENDING_REVIEW',
+    uploaded_by CHAR(36) NOT NULL,
+    uploaded_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    decided_by CHAR(36),
+    decision_reason_code VARCHAR(60),
+    decision_comment VARCHAR(255),
+    decided_at TIMESTAMP NULL,
+    INDEX idx_doc_application (application_id, status),
+    INDEX idx_doc_status (status)
+);
