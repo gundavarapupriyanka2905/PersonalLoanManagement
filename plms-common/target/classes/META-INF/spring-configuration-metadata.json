@@ -1,0 +1,43 @@
+{
+  "groups": [
+    {
+      "name": "plms.security.jwt",
+      "type": "com.plms.common.security.SecurityProperties",
+      "sourceType": "com.plms.common.security.SecurityProperties"
+    }
+  ],
+  "properties": [
+    {
+      "name": "plms.security.jwt.access-token-ttl-seconds",
+      "type": "java.lang.Long",
+      "description": "Access token lifetime in seconds.",
+      "sourceType": "com.plms.common.security.SecurityProperties"
+    },
+    {
+      "name": "plms.security.jwt.audience",
+      "type": "java.lang.String",
+      "sourceType": "com.plms.common.security.SecurityProperties"
+    },
+    {
+      "name": "plms.security.jwt.issuer",
+      "type": "java.lang.String",
+      "sourceType": "com.plms.common.security.SecurityProperties"
+    },
+    {
+      "name": "plms.security.jwt.refresh-token-ttl-seconds",
+      "type": "java.lang.Long",
+      "description": "Refresh token lifetime in seconds.",
+      "sourceType": "com.plms.common.security.SecurityProperties"
+    },
+    {
+      "name": "plms.security.jwt.secret",
+      "type": "java.lang.String",
+      "description": "HS256 signing secret shared across services for training. Override per environment.",
+      "sourceType": "com.plms.common.security.SecurityProperties"
+    }
+  ],
+  "hints": [],
+  "ignored": {
+    "properties": []
+  }
+}
