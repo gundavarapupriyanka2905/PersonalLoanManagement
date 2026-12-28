@@ -1,0 +1,21 @@
+CREATE TABLE loan_product (
+    id CHAR(36) PRIMARY KEY,
+    code VARCHAR(40) NOT NULL,
+    name VARCHAR(120) NOT NULL,
+    description VARCHAR(500),
+    min_amount DECIMAL(15,2) NOT NULL,
+    max_amount DECIMAL(15,2) NOT NULL,
+    min_months INT NOT NULL,
+    max_months INT NOT NULL,
+    annual_rate DECIMAL(6,3) NOT NULL,
+    processing_fee_percent DECIMAL(6,3) NOT NULL DEFAULT 0,
+    interest_method VARCHAR(30) NOT NULL DEFAULT 'REDUCING_BALANCE',
+    active_from DATE,
+    active_to DATE,
+    policy_version VARCHAR(40) NOT NULL DEFAULT 'PERSONAL-2026.1',
+    active BOOLEAN NOT NULL DEFAULT TRUE,
+    created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    CONSTRAINT uq_product_code UNIQUE (code),
+    CONSTRAINT chk_amount_range CHECK (max_amount >= min_amount),
+    CONSTRAINT chk_month_range CHECK (max_months >= min_months)
+);

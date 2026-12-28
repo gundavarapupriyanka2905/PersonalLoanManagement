@@ -1,0 +1,236 @@
+services:
+  mariadb:
+    image: mysql:8.4
+    container_name: plms-mariadb
+    environment:
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:-root}
+    ports:
+      - "3306:3306"
+    volumes:
+      - plms-db-data:/var/lib/mysql
+      - ./docker/initdb:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-p${MYSQL_ROOT_PASSWORD:-root}"]
+      interval: 10s
+      timeout: 5s
+      retries: 20
+
+  eureka-server:
+    build: ./eureka-server
+    container_name: plms-eureka
+    ports:
+      - "8761:8761"
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://localhost:8761/actuator/health"]
+      interval: 10s
+      timeout: 5s
+      retries: 20
+
+  api-gateway:
+    build: ./api-gateway
+    container_name: plms-gateway
+    ports:
+      - "8080:8080"
+    environment:
+      EUREKA_URL: http://eureka-server:8761/eureka/
+    depends_on:
+      eureka-server:
+        condition: service_healthy
+
+  auth-service:
+    build: ./auth-service
+    container_name: plms-auth
+    environment:
+      DB_HOST: mariadb
+      DB_PORT: "3306"
+      DB_USER: ${DB_USER:-root}
+      DB_PASSWORD: ${DB_PASSWORD:-root}
+      JWT_SECRET: ${JWT_SECRET:-change-me-in-env-at-least-32-bytes-long-secret-key-0123456789}
+      EUREKA_URL: http://eureka-server:8761/eureka/
+    depends_on:
+      mariadb:
+        condition: service_healthy
+      eureka-server:
+        condition: service_healthy
+
+  customer-service:
+    build: ./customer-service
+    container_name: plms-customer
+    environment:
+      DB_HOST: mariadb
+      DB_PORT: "3306"
+      DB_USER: ${DB_USER:-root}
+      DB_PASSWORD: ${DB_PASSWORD:-root}
+      JWT_SECRET: ${JWT_SECRET:-change-me-in-env-at-least-32-bytes-long-secret-key-0123456789}
+      EUREKA_URL: http://eureka-server:8761/eureka/
+    depends_on:
+      mariadb:
+        condition: service_healthy
+      eureka-server:
+        condition: service_healthy
+
+  product-service:
+    build: ./product-service
+    container_name: plms-product
+    environment:
+      DB_HOST: mariadb
+      DB_PORT: "3306"
+      DB_USER: ${DB_USER:-root}
+      DB_PASSWORD: ${DB_PASSWORD:-root}
+      JWT_SECRET: ${JWT_SECRET:-change-me-in-env-at-least-32-bytes-long-secret-key-0123456789}
+      EUREKA_URL: http://eureka-server:8761/eureka/
+    depends_on:
+      mariadb:
+        condition: service_healthy
+      eureka-server:
+        condition: service_healthy
+
+  application-service:
+    build: ./application-service
+    container_name: plms-application
+    environment:
+      DB_HOST: mariadb
+      DB_PORT: "3306"
+      DB_USER: ${DB_USER:-root}
+      DB_PASSWORD: ${DB_PASSWORD:-root}
+      JWT_SECRET: ${JWT_SECRET:-change-me-in-env-at-least-32-bytes-long-secret-key-0123456789}
+      EUREKA_URL: http://eureka-server:8761/eureka/
+    depends_on:
+      mariadb:
+        condition: service_healthy
+      eureka-server:
+        condition: service_healthy
+
+  eligibility-service:
+    build: ./eligibility-service
+    container_name: plms-eligibility
+    environment:
+      DB_HOST: mariadb
+      DB_PORT: "3306"
+      DB_USER: ${DB_USER:-root}
+      DB_PASSWORD: ${DB_PASSWORD:-root}
+      JWT_SECRET: ${JWT_SECRET:-change-me-in-env-at-least-32-bytes-long-secret-key-0123456789}
+      EUREKA_URL: http://eureka-server:8761/eureka/
+    depends_on:
+      mariadb:
+        condition: service_healthy
+      eureka-server:
+        condition: service_healthy
+
+  credit-service:
+    build: ./credit-service
+    container_name: plms-credit
+    environment:
+      DB_HOST: mariadb
+      DB_PORT: "3306"
+      DB_USER: ${DB_USER:-root}
+      DB_PASSWORD: ${DB_PASSWORD:-root}
+      JWT_SECRET: ${JWT_SECRET:-change-me-in-env-at-least-32-bytes-long-secret-key-0123456789}
+      EUREKA_URL: http://eureka-server:8761/eureka/
+    depends_on:
+      mariadb:
+        condition: service_healthy
+      eureka-server:
+        condition: service_healthy
+
+  document-service:
+    build: ./document-service
+    container_name: plms-document
+    environment:
+      DB_HOST: mariadb
+      DB_PORT: "3306"
+      DB_USER: ${DB_USER:-root}
+      DB_PASSWORD: ${DB_PASSWORD:-root}
+      JWT_SECRET: ${JWT_SECRET:-change-me-in-env-at-least-32-bytes-long-secret-key-0123456789}
+      EUREKA_URL: http://eureka-server:8761/eureka/
+    volumes:
+      - plms-doc-data:/app/data/documents
+    depends_on:
+      mariadb:
+        condition: service_healthy
+      eureka-server:
+        condition: service_healthy
+
+  approval-service:
+    build: ./approval-service
+    container_name: plms-approval
+    environment:
+      DB_HOST: mariadb
+      DB_PORT: "3306"
+      DB_USER: ${DB_USER:-root}
+      DB_PASSWORD: ${DB_PASSWORD:-root}
+      JWT_SECRET: ${JWT_SECRET:-change-me-in-env-at-least-32-bytes-long-secret-key-0123456789}
+      EUREKA_URL: http://eureka-server:8761/eureka/
+    depends_on:
+      mariadb:
+        condition: service_healthy
+      eureka-server:
+        condition: service_healthy
+
+  disbursement-service:
+    build: ./disbursement-service
+    container_name: plms-disbursement
+    environment:
+      DB_HOST: mariadb
+      DB_PORT: "3306"
+      DB_USER: ${DB_USER:-root}
+      DB_PASSWORD: ${DB_PASSWORD:-root}
+      JWT_SECRET: ${JWT_SECRET:-change-me-in-env-at-least-32-bytes-long-secret-key-0123456789}
+      EUREKA_URL: http://eureka-server:8761/eureka/
+    depends_on:
+      mariadb:
+        condition: service_healthy
+      eureka-server:
+        condition: service_healthy
+
+  loan-account-service:
+    build: ./loan-account-service
+    container_name: plms-loan-account
+    environment:
+      DB_HOST: mariadb
+      DB_PORT: "3306"
+      DB_USER: ${DB_USER:-root}
+      DB_PASSWORD: ${DB_PASSWORD:-root}
+      JWT_SECRET: ${JWT_SECRET:-change-me-in-env-at-least-32-bytes-long-secret-key-0123456789}
+      EUREKA_URL: http://eureka-server:8761/eureka/
+    depends_on:
+      mariadb:
+        condition: service_healthy
+      eureka-server:
+        condition: service_healthy
+
+  notification-service:
+    build: ./notification-service
+    container_name: plms-notification
+    environment:
+      DB_HOST: mariadb
+      DB_PORT: "3306"
+      DB_USER: ${DB_USER:-root}
+      DB_PASSWORD: ${DB_PASSWORD:-root}
+      JWT_SECRET: ${JWT_SECRET:-change-me-in-env-at-least-32-bytes-long-secret-key-0123456789}
+      EUREKA_URL: http://eureka-server:8761/eureka/
+    depends_on:
+      mariadb:
+        condition: service_healthy
+      eureka-server:
+        condition: service_healthy
+
+  audit-service:
+    build: ./audit-service
+    container_name: plms-audit
+    environment:
+      DB_HOST: mariadb
+      DB_PORT: "3306"
+      DB_USER: ${DB_USER:-root}
+      DB_PASSWORD: ${DB_PASSWORD:-root}
+      JWT_SECRET: ${JWT_SECRET:-change-me-in-env-at-least-32-bytes-long-secret-key-0123456789}
+      EUREKA_URL: http://eureka-server:8761/eureka/
+    depends_on:
+      mariadb:
+        condition: service_healthy
+      eureka-server:
+        condition: service_healthy
+
+volumes:
+  plms-db-data:
+  plms-doc-data:
